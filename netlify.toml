@@ -1,0 +1,10 @@
+# Builds the TanStack Start app for Netlify: pages are server-rendered and the
+# payment server functions (PIX shipping + upsells) run in a Netlify Function.
+[build]
+  command = "bun run build"
+  publish = "dist"
+
+[build.environment]
+  # Force the Netlify target for the server bundle (the shared Vite config
+  # defaults to Cloudflare outside Netlify's auto-detection).
+  NITRO_PRESET = "netlify"

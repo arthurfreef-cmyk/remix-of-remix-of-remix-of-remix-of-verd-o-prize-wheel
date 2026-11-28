@@ -32,10 +32,10 @@ afterEach(cleanup);
 describe("checkout Velani", () => {
   it("cobra 3782 centavos no servidor, sem aceitar valor enviado pelo navegador", () => {
     const input = checkoutInputSchema.parse({ ...customer, prizeId: 0, size: "M", amount: 1 });
-    const charge = buildShippingCharge(input, "test-order");
+    const charge = buildShippingCharge(input);
     expect(SHIPPING_AMOUNT).toBe(3782);
-    expect(charge.amount).toBe(3782);
-    expect(charge.items[0]?.unitPrice).toBe(3782);
+    expect(charge.items).toHaveLength(1);
+    expect(charge.items[0]?.value).toBe(3782);
   });
   it("não cria pagamento sem um tamanho selecionado", () => {
     showDelivery();

@@ -2,8 +2,8 @@ import { describe, expect, it } from "vitest";
 import { prizes, rotationFor, targetForSpin } from "@/data/funnel";
 
 describe("roleta", () => {
-  it("tem 5 prêmios e 1 tente novamente", () => {
-    expect(prizes.filter((p) => !p.isLoss)).toHaveLength(5);
+  it("tem 4 camisas e 1 tente novamente", () => {
+    expect(prizes.filter((p) => !p.isLoss)).toHaveLength(4);
     expect(prizes.filter((p) => p.isLoss)).toHaveLength(1);
   });
   it("primeiro giro cai em tente novamente, segundo em prêmio", () => {
