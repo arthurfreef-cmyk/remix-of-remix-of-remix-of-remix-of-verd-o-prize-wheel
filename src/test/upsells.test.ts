@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildUpsellCharge } from "@/lib/velani.server";
+import { buildCharge } from "@/lib/velani.server";
 import { upsellPrices } from "@/lib/upsells";
 
 describe("upsells", () => {
@@ -11,8 +11,8 @@ describe("upsells", () => {
     expect(upsellPrices.upsell5?.amount).toBe(6700);
   });
   it("a cobrança usa o valor do servidor", () => {
-    const charge = buildUpsellCharge({ customerName: "Ana Silva" }, { amount: 1756, item: "Diferença de frete" }, "k");
-    expect(charge.amount).toBe(1756);
-    expect(charge.items[0]?.unitPrice).toBe(1756);
+    const customer = { customerName: "Ana Silva", email: "ana@example.com", phone: "11999999999", cpf: "52998224725" };
+    const charge = buildCharge(customer, upsellPrices.upsell1!.amount);
+    expect(charge.items[0]?.value).toBe(1756);
   });
 });
